@@ -1,0 +1,504 @@
+/* Vista de campo 2D (rama vista-campo). No altera el resto de la página. */
+
+#campo-tab, #momentum-tab {
+    padding: 16px;
+}
+/* S33: la vista 2D se abre como capa a pantalla completa; el contenedor no ocupa sitio en la página */
+#campo-root { display: none; }
+#campo-root.campo-open { display: block; }
+
+.campo-wrap {
+    /* Por defecto algo más pequeño: el campo entero cabe en pantallas normales (alto disponible ≈ 1,5 × ancho). */
+    max-width: max(480px, min(900px, calc((100vh - 250px) * 1.5)));
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.campo-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-weight: 700;
+}
+
+.campo-team {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    flex: 1;
+    font-size: 15px;
+}
+
+.campo-team.away {
+    justify-content: flex-end;
+    text-align: right;
+}
+
+.campo-swatch {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.35);
+    flex-shrink: 0;
+}
+
+.campo-score-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    min-width: 90px;
+    padding: 3px 12px 4px;
+    border-radius: 8px;
+    background: #12121c;
+    border: 1px solid #533d7d;
+}
+
+.campo-score {
+    font-size: 22px;
+    letter-spacing: 1px;
+    padding: 0 2px;
+    color: #fff;
+    min-width: 90px;
+    text-align: center;
+}
+
+.campo-pens {
+    font-size: 11px;
+    font-weight: 700;
+    color: #e8e8f0;
+    display: flex;
+    gap: 12px;
+    letter-spacing: 0.04em;
+}
+
+.campo-pens span { white-space: nowrap; }
+
+.campo-caption .campo-kind.shootout,
+.campo-caption .campo-kind.shootout-kick { background: #0f766e; }
+.campo-caption .campo-kind.counter { background: #b45309; }
+.campo-caption .campo-kind.clearance { background: #334155; }
+
+.campo-pitch-box {
+    position: relative;
+    width: 100%;
+    background: #0b3b1c;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid rgba(255,255,255,0.12);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.4);
+}
+
+.campo-pitch-box svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.campo-caption {
+    min-height: 2.4em;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: #161624;
+    border: 1px solid #3a3a4e;
+    color: #e8e8f0;
+    font-size: 14px;
+    line-height: 1.35;
+}
+
+.campo-caption .campo-kind {
+    display: inline-block;
+    margin-right: 8px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background: #533d7d;
+    color: #fff;
+    vertical-align: middle;
+}
+
+.campo-caption .campo-kind.goal,
+.campo-caption .campo-kind.own-goal { background: #15803d; }
+.campo-caption .campo-kind.shot { background: #1d4ed8; }
+.campo-caption .campo-kind.corner { background: #a16207; }
+.campo-caption .campo-kind.save { background: #0f766e; }
+.campo-caption .campo-kind.red { background: #b91c1c; }
+.campo-caption .campo-kind.yellow { background: #ca8a04; color: #1a1a1a; }
+.campo-caption .campo-kind.foul { background: #7c3aed; }
+
+.campo-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.campo-controls button {
+    background: linear-gradient(180deg, #7b2cbf 0%, #5a189a 100%);
+    color: #fff;
+    border: 1px solid #9d4edd;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-weight: 700;
+    cursor: pointer;
+    min-width: 110px;
+}
+
+.campo-controls button:hover {
+    filter: brightness(1.08);
+}
+
+.campo-controls button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.campo-min {
+    font-weight: 600;
+    font-size: 11.5px;
+    color: #c9c9d8;
+    white-space: nowrap;
+    line-height: 1.2;
+}
+
+.campo-slider {
+    flex: 1;
+    min-width: 160px;
+    accent-color: #9d4edd;
+    height: 6px;
+}
+
+.campo-note {
+    margin: 0;
+    font-size: 12px;
+    color: #8b8ba0;
+}
+
+.campo-empty {
+    padding: 40px 16px;
+    text-align: center;
+    color: #b8b8d1;
+}
+
+.campo-caption .campo-kind.throwin { background: #0369a1; }
+.campo-caption .campo-kind.oneonone { background: #c2410c; }
+.campo-caption .campo-kind.kickoff { background: #475569; }
+.campo-caption .campo-kind.kickoff.lead { display: none; }
+.campo-caption.kickoff-on .campo-kind.kickoff.lead { display: inline-block; }
+.campo-caption .campo-lane {
+    display: inline-block;
+    margin-right: 6px;
+    padding: 0 7px;
+    border-radius: 999px;
+    border: 1px solid #5b5b78;
+    color: #c9c9de;
+    font-size: 11px;
+    vertical-align: middle;
+}
+
+.campo-fs-btn {
+    min-width: 0 !important;
+    background: #24243a !important;
+    border-color: #533d7d !important;
+}
+
+/* Modo ampliado (pantalla completa o capa fija). */
+.campo-wrap.campo-expanded {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    max-width: none;
+    margin: 0;
+    padding: 8px 10px;
+    background: #0f0f1a;
+    overflow: auto;
+    justify-content: center;
+}
+.campo-wrap.campo-expanded .campo-note { display: none; }
+.campo-wrap.campo-expanded > * { flex-shrink: 0; }
+.campo-wrap.campo-expanded .campo-pitch-box {
+    width: 100%;
+    flex-shrink: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+}
+.campo-wrap.campo-expanded .campo-pitch-box svg {
+    width: min(100%, calc((100dvh - 150px) * 1130 / 790));
+    width: min(100%, calc((100vh - 150px) * 1130 / 790));
+    margin: 0 auto;
+}
+html.campo-noscroll, html.campo-noscroll body { overflow: hidden; }
+
+/* Tablet y móvil. El texto del SVG lo escala campo.js (factor por ancho), no el CSS. */
+@media (max-width: 700px) {
+    #campo-tab { padding: 8px 4px; }
+    /* En el móvil la página deja ~100 px de márgenes laterales (body + contenedor).
+       La pestaña del campo los aprovecha: ocupa casi todo el ancho de la pantalla, centrada. */
+    .campo-wrap {
+        gap: 6px;
+        width: calc(100vw - 8px);
+        max-width: calc(100vw - 8px);
+        margin-left: calc(50% - 50vw + 4px);
+        margin-right: 0;
+    }
+    .campo-wrap.campo-expanded { width: auto; max-width: none; margin: 0; }
+    .campo-header { flex-wrap: nowrap; gap: 6px; }
+    .campo-team { flex: 1 1 0; min-width: 0; font-size: 12px; overflow: hidden; }
+    .campo-team span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .campo-score-block { min-width: 72px; flex-shrink: 0; }
+    .campo-score { font-size: 18px; padding: 3px 10px; min-width: 72px; }
+    .campo-pitch-box { border-radius: 8px; border-width: 1px; }
+    .campo-caption { font-size: 12.5px; padding: 6px 8px; min-height: 3.2em; }
+    .campo-caption .campo-kind { font-size: 10px; padding: 1px 6px; margin-right: 6px; }
+    /* Botones y minuto en una fila; el deslizador ocupa toda la fila siguiente (más fácil con el dedo). */
+    .campo-controls { gap: 8px; }
+    .campo-controls button { min-width: 92px; min-height: 40px; padding: 7px 10px; font-size: 13px; }
+    .campo-min { font-size: 10.5px; }
+    .campo-slider { flex: 1 1 100%; order: 5; min-width: 0; height: 28px; margin: 0; }
+    .campo-note { font-size: 11px; }
+}
+
+@media (max-width: 480px) {
+    #campo-tab { padding: 6px 2px; }
+    .campo-team { font-size: 11.5px; gap: 5px; }
+    .campo-swatch { width: 14px; height: 14px; }
+    .campo-score { font-size: 16px; padding: 2px 8px; min-width: 62px; }
+    .campo-score-block { min-width: 62px; }
+    .campo-pens { font-size: 10px; gap: 8px; }
+    .campo-caption { font-size: 12px; line-height: 1.3; }
+    .campo-controls button { min-width: 84px; font-size: 12.5px; }
+    .campo-note { display: none; }
+    .campo-gk-letter { font-size: 10px; }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+    .campo-wrap.campo-expanded { padding: 4px 8px; gap: 4px; }
+    .campo-wrap.campo-expanded .campo-caption { min-height: 0; padding: 3px 8px; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .campo-wrap.campo-expanded .campo-header { font-size: 12px; }
+    .campo-wrap.campo-expanded .campo-score { font-size: 16px; padding: 1px 10px; }
+    .campo-wrap.campo-expanded .campo-controls button { min-height: 32px; padding: 4px 10px; }
+    .campo-wrap.campo-expanded .campo-pitch-box svg {
+        width: min(100%, calc((100vh - 118px) * 1130 / 790));
+    }
+}
+
+.campo-player.is-active .campo-disk {
+    stroke-width: 3.2;
+}
+
+.campo-player .campo-dorsal,
+.campo-player .campo-name {
+    user-select: none;
+}
+
+.campo-ref .campo-disk {
+    stroke-width: 2.4;
+}
+
+.campo-gk .campo-gk-letter {
+    user-select: none;
+}
+
+/* Sesión 10: lesionados, expulsados, banquillos y entrenadores */
+.campo-player.campo-down .campo-disk { stroke: #dc2626; stroke-width: 4; }
+.campo-player.campo-on-stretcher { opacity: 0.9; }
+.campo-player.campo-sent-off .campo-disk { stroke: #dc2626; stroke-width: 4; stroke-dasharray: 6 4; }
+.campo-player.campo-leaving .campo-name { opacity: 0.85; }
+.campo-bench-player text, .campo-manager text { pointer-events: none; }
+.campo-banner { pointer-events: none; }
+
+/* Sesiones 11-13: red que se mueve, cabizbajos tras un gol */
+.campo-net { transform-box: fill-box; }
+.campo-net-r { transform-origin: left center; }
+.campo-net-l { transform-origin: right center; }
+.campo-net-hit { animation: campo-net-hit 0.9s ease-out; }
+@keyframes campo-net-hit {
+    0% { transform: scaleX(1); }
+    25% { transform: scaleX(1.9) scaleY(1.06); }
+    55% { transform: scaleX(0.85); }
+    80% { transform: scaleX(1.15); }
+    100% { transform: scaleX(1); }
+}
+.campo-players.campo-sad-home .campo-player[data-side="home"],
+.campo-players.campo-sad-away .campo-player[data-side="away"] { opacity: 0.62; }
+.campo-goal-banner { pointer-events: none; animation: campo-goal-pop 0.35s ease-out; transform-box: fill-box; transform-origin: center; }
+@keyframes campo-goal-pop { 0% { opacity: 0; } 100% { opacity: 1; } }
+
+/* Sesión 14: gesto del VAR (el árbitro dibuja la pantalla) */
+.campo-var-tv { stroke-dasharray: 150; stroke-dashoffset: 150; animation: campo-var-draw 0.9s ease-out forwards; }
+@keyframes campo-var-draw { to { stroke-dashoffset: 0; } }
+
+/* S15: saques, linieres, protestas, rótulos */
+.campo-arms, .campo-bubble { display: none; }
+.campo-throwing .campo-arms { display: inline; }
+.campo-protest .campo-bubble { display: inline; animation: campo-protest-shake 0.45s ease-in-out infinite alternate; }
+@keyframes campo-protest-shake { from { transform: translate(13px, -24px) rotate(-12deg); } to { transform: translate(17px, -27px) rotate(12deg); } }
+.campo-ar .campo-ar-flag { transform: rotate(60deg); transform-origin: 11px 4px; transition: transform 0.25s; }
+.campo-ar.campo-flag-up .campo-ar-flag { transform: translate(-4px, -16px) scale(1.7); }
+.campo-ar.campo-flag-up .campo-ar-flag rect { animation: campo-flag-wave 0.3s ease-in-out infinite alternate; }
+@keyframes campo-flag-wave { from { transform: skewY(-8deg); } to { transform: skewY(8deg); } }
+.campo-tag { pointer-events: none; animation: campo-tag-in 1.9s ease-out forwards; }
+@keyframes campo-tag-in { 0% { opacity: 0; } 12% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Sesión 21: etiqueta «Fase Beta» y botón de reanudar entre partes (encima del campo). */
+.campo-beta {
+    position: absolute;
+    top: 6px;
+    left: 8px;
+    z-index: 2;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.92);
+    color: #1a1a1a;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    pointer-events: auto;
+    cursor: help;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.35);
+}
+.campo-resume {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+    padding: 12px 22px;
+    border-radius: 10px;
+    border: 2px solid rgba(255,255,255,0.85);
+    background: rgba(83, 61, 125, 0.95);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    box-shadow: 0 6px 22px rgba(0,0,0,0.5);
+}
+.campo-resume:hover { background: rgba(110, 80, 165, 0.98); }
+.campo-resume[hidden] { display: none; }
+.campo-caption .campo-fill { opacity: 0.85; font-style: italic; }
+.campo-caption .campo-kind.fill { background: #3f3f56; }
+@media (max-width: 640px) {
+    .campo-resume { font-size: 13px; padding: 9px 14px; }
+    .campo-beta { font-size: 9px; padding: 1px 6px; }
+}
+
+/* S34: selector de modo y Vista 3D (Estadio) */
+.campo-view-label {
+    display: flex;
+    align-items: center;
+    margin: 0;
+}
+.campo-view-label select {
+    background: linear-gradient(180deg, #3a2a55 0%, #2a1a40 100%);
+    color: #f0eaf8;
+    border: 1px solid #9d4edd;
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-weight: 700;
+    font-size: 12.5px;
+    cursor: pointer;
+    min-width: 150px;
+    font-family: inherit;
+}
+.campo-view-label select:hover { filter: brightness(1.08); }
+.campo-view-label select { color-scheme: dark; }
+.campo-view-label select option {
+    background: #1e1630;
+    color: #f0eaf8;
+}
+.campo-view-label select option:checked { background: #5a189a; color: #ffffff; }
+.campo-wrap.campo-expanded .campo-view-label select { min-height: 32px; padding: 4px 8px; font-size: 12px; min-width: 148px; }
+
+.campo-wrap:not(.campo-view-stadium) .campo-fig { display: none; }
+.campo-wrap.campo-view-stadium .campo-player .campo-disk,
+.campo-wrap.campo-view-stadium .campo-player .campo-outline,
+.campo-wrap.campo-view-stadium .campo-ref .campo-disk { display: none; }
+.campo-wrap.campo-view-stadium .campo-fig { display: block; }
+.campo-wrap.campo-view-stadium .campo-player .campo-dorsal,
+.campo-wrap.campo-view-stadium .campo-ref .campo-dorsal {
+    transform: translateY(-16px);
+    font-size: 8px;
+}
+.campo-wrap.campo-view-stadium .campo-player .campo-name,
+.campo-wrap.campo-view-stadium .campo-ref .campo-name {
+    /* S35: todos con nombre, discreto, justo debajo de los pies */
+    fill: #ffffff;
+    fill-opacity: 0.82;
+    stroke: rgba(0,0,0,0.7);
+    stroke-width: 1.6px;
+    paint-order: stroke;
+    transform: translateY(-15px);
+    font-size: 8.5px !important;
+    font-weight: 600;
+}
+.campo-wrap.campo-view-stadium .campo-player.is-active .campo-name,
+.campo-wrap.campo-view-stadium .campo-player.campo-on-ball .campo-name {
+    fill: #fde047;
+    fill-opacity: 1;
+    stroke: #111;
+    stroke-width: 2.6px;
+    font-size: 10.5px !important;
+    font-weight: 800;
+}
+
+.campo-touch-bar {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: linear-gradient(180deg, rgba(18,18,28,0.88) 0%, rgba(8,8,14,0.92) 100%);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 6px;
+    padding: 5px 12px;
+    color: #f4f4f8;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    font-size: 14px;
+    pointer-events: none;
+    z-index: 4;
+}
+.campo-touch-bar[hidden] { display: none; }
+.campo-wrap:not(.campo-view-stadium) .campo-touch-bar { display: none !important; }
+.campo-touch-ev {
+    background: #c81e1e;
+    color: #fff;
+    padding: 2px 10px;
+    border-radius: 3px;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+.campo-touch-ev[hidden] { display: none; }
+
+.campo-wrap.campo-view-stadium .campo-pitch-box { background: #12121a; }
+.campo-wrap.campo-view-stadium.campo-expanded .campo-pitch-box svg {
+    width: min(100%, calc((100dvh - 150px) * 1130 / 680));
+    width: min(100%, calc((100vh - 150px) * 1130 / 680));
+}
+
+/* S43: botón de reiniciar la repetición (flecha circular) y deslizador limitado a la jugada del gol */
+.campo-controls button.campo-replay-restart { min-width: 40px; width: 40px; padding: 6px; display: inline-flex; align-items: center; justify-content: center; }
+.campo-controls button.campo-replay-restart[hidden] { display: none; }
+.campo-slider.is-replay { accent-color: #2ecc71; }
+/* S43: público de la vista 3D: se levanta y salta con el gol de su equipo; las banderas ondean */
+.campo-crowd-seg { transform-box: fill-box; }
+.campo-crowd.cheer-home .campo-crowd-home, .campo-crowd.cheer-away .campo-crowd-away { animation: campo-cheer 0.55s ease-in-out 7 alternate; animation-delay: var(--cd, 0s); }
+@keyframes campo-cheer { 0% { transform: translateY(0); } 100% { transform: translateY(-5px); } }
+.campo-crowd-flag { transform-box: fill-box; transform-origin: 0% 100%; animation: campo-flag 1.6s ease-in-out infinite alternate; animation-delay: var(--cd, 0s); }
+.campo-crowd.cheer-home .campo-crowd-flag.home, .campo-crowd.cheer-away .campo-crowd-flag.away { animation-duration: 0.35s; }
+@keyframes campo-flag { 0% { transform: skewY(-6deg) scaleX(0.92); } 100% { transform: skewY(6deg) scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .campo-crowd * { animation: none !important; } }
