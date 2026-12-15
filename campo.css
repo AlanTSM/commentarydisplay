@@ -493,6 +493,7 @@ html.campo-noscroll, html.campo-noscroll body { overflow: hidden; }
 /* S43: botón de reiniciar la repetición (flecha circular) y deslizador limitado a la jugada del gol */
 .campo-controls button.campo-replay-restart { min-width: 40px; width: 40px; padding: 6px; display: inline-flex; align-items: center; justify-content: center; }
 .campo-controls button.campo-replay-restart[hidden] { display: none; }
+.campo-controls button.is-replay-icon { min-width: 40px; width: 40px; padding: 6px; display: inline-flex; align-items: center; justify-content: center; }
 .campo-slider.is-replay { accent-color: #2ecc71; }
 /* S43: público de la vista 3D: se levanta y salta con el gol de su equipo; las banderas ondean */
 .campo-crowd-seg { transform-box: fill-box; }

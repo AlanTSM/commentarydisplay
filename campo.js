@@ -5829,12 +5829,23 @@
         }
         var rb = $('campo-replay-restart');
         if (rb) rb.hidden = !on;
+        if (!on && ui.play && ui.play.classList.contains('is-replay-icon')) {   // S53: fuera de la repetición vuelve el botón de texto
+            ui.play.classList.remove('is-replay-icon'); ui.play.removeAttribute('aria-label'); ui.play.removeAttribute('title');
+            var dd = data();
+            if (dd) { ui.play.textContent = !dd.started ? 'Comenzar' : dd.finished ? 'Finalizado' : dd.paused ? 'Reanudar' : 'Pausar'; ui.play.hidden = !!(dd.started && dd.finished); }
+        }
         if (on) replayPlayBtn();
     }
     function replayPlayBtn() {
         if (!ui.play || !pb.replay) return;
         ui.play.hidden = false;
-        ui.play.textContent = (pb.replay.paused || pb.replay.done) ? 'Reanudar' : 'Pausar';
+        // S53: en la repetición, icono de play/pausa en vez del texto «Pausar»/«Reanudar».
+        var rpPaused = !!(pb.replay.paused || pb.replay.done), rpLab = rpPaused ? 'Reproducir' : 'Pausar';
+        ui.play.classList.add('is-replay-icon');
+        ui.play.innerHTML = rpPaused
+            ? '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.2v13.6L18.6 12z" fill="currentColor"/></svg>'
+            : '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="6.5" y="5" width="3.8" height="14" rx="1" fill="currentColor"/><rect x="13.7" y="5" width="3.8" height="14" rx="1" fill="currentColor"/></svg>';
+        ui.play.setAttribute('aria-label', rpLab); ui.play.title = rpLab;
     }
     function restartReplay() {
         if (!pb.replay) return;
