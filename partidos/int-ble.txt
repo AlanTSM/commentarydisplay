@@ -1,0 +1,307 @@
+UEFA Champions League T38, Inter de Milán vs. Bayer Leverkusen (Mar 15 Dic)
+
+
+                           Inter de Milán  |  Bayer Leverkusen
+                                4-1-3-2 P  |  4-1-2-3 C
+                              @"V.Torres"  |  -
+                                           |
+                              A. Onana GK  |  GK K. Trapp
+                            F. Dimarco DF  |  DF M. Hummels
+                         Pierre Kalulu DF  |  DF B. Henrichs
+                              Skriniar DF  |  DF J. Tah
+                           A. Khusanov DF  |  DF Niklas Sule
+                            M. Caicedo DM  |  DM J. Henderson
+                            Elif Elmas MF  |  AM A. Adli
+                         L. Pellegrini MF  |  AM J. Brandt
+                             O. Diallo MF  |  FW Rayan
+                            N. Zaniolo FW  |  FW S. Haller
+                               Endrick FW  |  FW R. Hojlund
+                                           |
+                             A. Meret SUB  |  SUB A. Nubel
+                            R. Araujo SUB  |  SUB A. Buongiorno
+                          Y. Bissouma SUB  |  SUB P. Hincapie
+                            C. Palmer SUB  |  SUB N. Rovella
+                              A. Isak SUB  |  SUB E. Buendia
+
+Árbitro: Andres Matonte (uru)
+
+
+Min. 2  :(int) Endrick se interna con el balón 
+          ...  A. Adli roba y pone el freno al ataque 
+Min. 2  :(int) L. Pellegrini rompe líneas con un toque limpio 
+          ...  L. Pellegrini pone un balón llovido al punto de penalti para M. Caicedo 
+          ...  M. Hummels roba y pone el freno al ataque 
+Min. 13 :(ble) Falta muy cerca del área: R. Hojlund sobre Pierre Kalulu 
+          ...  Andres Matonte no lo amonesta 
+          ...  Falta a cargo de O. Diallo 
+          ...  O. Diallo manda el balón por encima del larguero 
+Min. 13 :(int) CÓRNER 
+          ...  M. Caicedo espera la señal y lanza el córner 
+          ...  Córner corto para asociarse 
+          ...  Niklas Sule intercepta la jugada ensayada 
+Min. 14 :(int) N. Zaniolo se inventa un desborde por la banda 
+          ...  B. Henrichs anticipa el control de N. Zaniolo 
+Min. 14 :(ble) El balón se marcha a córner 
+          ...  A. Adli espera la señal y lanza el córner 
+          ...  Envío abierto hacia el punto de penalti 
+          ...  J. Brandt cabecea fuera 
+Min. 22 :(int) Pase largo buscando a Elif Elmas... 
+          ...  Bandera del linier: fuera de juego de Elif Elmas 
+Min. 22 :(int) Elif Elmas comete falta sobre J. Brandt 
+          ...  Ve la (AMARILLA) 
+Min. 23 :(ble) B. Henrichs gira y busca el desmarque 
+          ...  B. Henrichs deja solo a Rayan con un toque magistral 
+          ...  Rayan busca la escuadra 
+          ...  A. Onana atrapa el cuero. ¡Gran intervención! 
+Min. 25 :(int) Skriniar derriba a J. Brandt 
+          ...  Andres Matonte no lo amonesta 
+Min. 26 :(int) Endrick se inventa un desborde por la banda 
+          ...  Endrick suelta un derechazo seco 
+          ...  Rozó el larguero. ¡Qué cerca! 
+Min. 29 :(ble) Balón al hueco para J. Brandt... 
+          ...  El asistente levanta la bandera: J. Brandt estaba en fuera de juego 
+Min. 29 :(int) A. Khusanov se asocia en corto y libera el esférico 
+          ...  Centro de rosca de A. Khusanov al corazón del área; Endrick ataca el balón 
+          ...  Endrick cabecea en plancha 
+          ...  La defensa desvía a la nada 
+Min. 29 :(int) M. Caicedo corta con dureza a S. Haller 
+          ...  Sin amonestación 
+Min. 31 :(int) Entrada de Skriniar sobre A. Adli 
+          ...  Andres Matonte no lo amonesta 
+Min. 32 :(ble) A. Adli toma el mando en tres cuartos 
+          ...  A. Adli la deja de cara para Rayan en la frontal 
+          ...  F. Dimarco roba y pone el freno al ataque 
+Min. 37 :(int) Elif Elmas se ofrece entre líneas y recibe 
+          ...  Elif Elmas pone un balón llovido al punto de penalti para N. Zaniolo 
+          ...  M. Hummels corta el avance de N. Zaniolo 
+Min. 39 :(int) L. Pellegrini se asocia en corto y libera el esférico 
+          ...  L. Pellegrini cuelga un centro al área buscando a Elif Elmas 
+          ...  J. Brandt lee la jugada y se lleva el balón 
+Min. 41 :(int) L. Pellegrini y O. Diallo se pasan el balón en la medular con paciencia 
+          ...  O. Diallo la recibe y se la devuelve a L. Pellegrini de primeras 
+          ...  O. Diallo filtra entre líneas para N. Zaniolo; Bayer Leverkusen está desordenado 
+          ...  Ya van más de quince toques de Inter de Milán 
+          ...  El pase de N. Zaniolo lo toca A. Adli y el rechace le cae a M. Caicedo 
+          ...  M. Caicedo regatea a su marca y avanza 
+          ...  M. Caicedo suelta un derechazo seco 
+          ...  Rebota en un defensor y se marcha a córner 
+Min. 45 :(REF) El cuarto árbitro levanta el cartel luminoso: 1 minuto de añadido 
+Min. 45+1:(ble) J. Brandt abre el juego 
+          ...  J. Brandt la deja de cara para S. Haller en la frontal 
+          ...  F. Dimarco cierra el camino con un tackle limpio 
+
+*************  MEDIA PARTE  ****************
+Resultado al descanso: Inter de Milán 0-0 Bayer Leverkusen
+
+Min. 47 :(int) O. Diallo abre el juego 
+          ...  El esférico llega a Endrick en posición de remate 
+          ...  Endrick remata sin oposición 
+          ...  El cuero se marcha por la línea de fondo 
+Min. 48 :(ble) Tras despejar un balón en su área, J. Henderson sale en conducción 
+          ...  S. Haller deja atrás a M. Caicedo con un cambio de ritmo 
+          ...  S. Haller le cede el testigo a B. Henrichs 
+          ...  Balón en profundidad para A. Adli 
+          ...  N. Zaniolo lee la jugada y se lleva el balón 
+Min. 48 :(int) Falta de Pierre Kalulu sobre J. Henderson 
+          ...  No hay tarjeta 
+Min. 48 :(ble) B. Henrichs derriba a O. Diallo 
+          ...  Sí, (AMARILLA) 
+Min. 48 :(int) V.Torres anima desde el banquillo 
+Min. 49 :(int) L. Pellegrini busca el pase al área y rebota en J. Henderson 
+          ...  M. Caicedo recoge el despeje y reinicia el ataque 
+          ...  ¡Qué jugada está trenzando Inter de Milán! 
+          ...  M. Caicedo le pone el balón al pie a O. Diallo 
+          ...  Pase en profundidad para N. Zaniolo 
+          ...  N. Zaniolo busca la escuadra lejana 
+          ...  Golpea las vallas publicitarias 
+Min. 51 :(int) El balón se marcha a córner 
+          ...  Elif Elmas coloca el balón en el banderín 
+          ...  Centro cerrado al primer palo 
+          ...  M. Hummels gana el salto y despeja 
+          ...  Despeje desviado a la esquina. Segundo córner encadenado 
+          ...  N. Zaniolo vuelve a botar desde la esquina 
+          ...  K. Trapp atrapa el envío con seguridad 
+Min. 53 :(int) L. Pellegrini regatea a su marca y avanza 
+          ...  M. Hummels cierra el camino con un tackle limpio 
+Min. 54 :(int) Endrick llega tarde y corta a Rayan 
+          ...  Andres Matonte no lo amonesta 
+Min. 56 :(int) A. Khusanov corta con dureza a A. Adli 
+          ...  Ve la (AMARILLA) 
+Min. 57 :(ble) Entra E. Buendia (FW) por R. Hojlund 
+Min. 58 :(ble) J. Brandt juega de espaldas y descarga para S. Haller 
+          ...  S. Haller la para con la suela y espera 
+          ...  E. Buendia recoge la pelota de S. Haller y deja sentado a N. Zaniolo 
+          ...  Rayan se lleva el pase de E. Buendia con un control orientado 
+          ...  Ritmo altísimo en el ataque de Bayer Leverkusen 
+          ...  Rayan encuentra a A. Adli con un pase raso 
+          ...  A. Adli habilita a J. Henderson al espacio 
+          ...  J. Henderson impacta el cuero al primer toque 
+          ...  A. Onana atrapa el cuero. ¡Gran intervención! 
+Min. 59 :(ble) J. Henderson conduce con pausa antes de filtrar 
+          ...  J. Henderson cuelga un centro al área buscando a A. Adli 
+          ...  Pierre Kalulu barre el esférico a tiempo 
+Min. 61 :(ble) Movimiento en el banquillo de Bayer Leverkusen: sale M. Hummels (DF), entra A. Buongiorno (DF) 
+Min. 62 :(ble) N. Rovella (MF) sustituye a J. Brandt (AM) 
+Min. 65 :(int) Entra C. Palmer (MF) por O. Diallo 
+Min. 65 :(int) M. Caicedo gira y busca el desmarque 
+          ...  Pase en profundidad para L. Pellegrini 
+          ...  L. Pellegrini define a la media vuelta 
+          ...  ¡GOOOOOL! La ha clavado 
+          ...  Pase previo de M. Caicedo 
+          ...  L. Pellegrini besa el escudo mientras corre 
+          ...  Inter de Milán 1-0 Bayer Leverkusen ... 
+Min. 65 :(ble) Tras el tanto en contra, El técnico de Bayer Leverkusen pide más metros y presión alta 
+Min. 66 :(int) Cambio de táctica en Inter de Milán: P → C 
+Min. 66 :(ble) Cambio de táctica en Bayer Leverkusen: C → A 
+Min. 66 :(ble) S. Haller llega tarde y corta a Skriniar 
+          ...  Sí, (AMARILLA) 
+Min. 66 :(int) V.Torres pide calma a sus jugadores 
+Min. 67 :(int) N. Zaniolo acosa a A. Adli hasta quitarle el balón 
+          ...  Elif Elmas toca rápido para no dar tiempo a Bayer Leverkusen 
+          ...  C. Palmer aguanta la pelota que le da Elif Elmas mientras B. Henrichs le encima 
+          ...  El entrenador de Inter de Milán aplaude desde la banda 
+          ...  C. Palmer cede atrás para L. Pellegrini 
+          ...  L. Pellegrini habilita a Endrick al espacio 
+          ...  Endrick remata cruzado buscando el fondo 
+          ...  K. Trapp encaja el impacto y retiene 
+Min. 67 :(ble) S. Haller se interna con el balón 
+          ...  S. Haller remata sin oposición 
+          ...  El cuero se marcha por la línea de fondo 
+Min. 68 :(int) M. Caicedo levanta la vista y abre el juego hacia C. Palmer, en la otra banda 
+          ...  C. Palmer espera a N. Rovella, amaga y se va por fuera 
+          ...  L. Pellegrini tira una pared con C. Palmer en tres cuartos 
+          ...  Elif Elmas recibe de L. Pellegrini y se mete hacia el carril central 
+          ...  Pase de Elif Elmas, Niklas Sule no despeja bien y N. Zaniolo se hace con el balón 
+          ...  N. Zaniolo gana la disputa y conduce hacia dentro 
+          ...  N. Zaniolo dispara tras un regate corto 
+          ...  Rozó el larguero. ¡Qué cerca! 
+Min. 72 :(ble) N. Rovella llega tarde y corta a Endrick 
+          ...  Sí, (AMARILLA) 
+Min. 72 :(ble) Falta de S. Haller... el árbitro deja seguir. ¡Ventaja! 
+Min. 75 :(int) R. Araujo (DF) sustituye a Skriniar (DF) 
+Min. 75 :(int) Endrick llega tarde y corta a S. Haller 
+          ...  (AMARILLA) Se la estaba buscando 
+Min. 77 :(int) N. Zaniolo se ofrece entre líneas y recibe 
+          ...  M. Caicedo aparece al segundo palo tras el centro de N. Zaniolo 
+          ...  M. Caicedo prueba de volea 
+          ...  La defensa desvía a la nada 
+Min. 83 :(int) R. Araujo derriba a A. Buongiorno 
+          ...  Ve la (AMARILLA) 
+Min. 86 :(int) C. Palmer toma el mando en tres cuartos 
+          ...  C. Palmer cede a N. Zaniolo en ventaja 
+          ...  N. Zaniolo remata cruzado buscando el fondo 
+          ...  K. Trapp desvía a córner 
+Min. 86 :(int) Saque de esquina 
+          ...  F. Dimarco coloca el balón en el banderín 
+          ...  Envío tenso a la frontal del área 
+          ...  N. Zaniolo no encuentra portería con el remate 
+Min. 88 :(int) Endrick llega tarde y corta a A. Adli 
+          ...  Sin amonestación 
+Min. 89 :(int) C. Palmer se asocia en corto y libera el esférico 
+          ...  Pase filtrado hacia N. Zaniolo 
+          ...  N. Zaniolo chuta cruzado 
+          ...  Pasa a centímetros del segundo palo 
+Min. 89 :(int) Elif Elmas levanta la cabeza y elige el pase 
+          ...  Asistencia al hueco: Endrick 
+          ...  Endrick busca el palo largo de K. Trapp 
+          ...  K. Trapp rechaza el disparo con el pie 
+Min. 90 :(int) N. Zaniolo busca el desmarque a la espalda de la defensa... 
+          ...  ¡Bandera arriba del asistente! Fuera de juego de N. Zaniolo 
+Min. 90 :(ble) Niklas Sule derriba a F. Dimarco en zona de peligro 
+          ...  Tiene suerte de no ser amonestado 
+          ...  Falta a cargo de L. Pellegrini 
+          ...  K. Trapp desvía y el balón queda vivo en el área 
+Min. 90 :(REF) El cuarto árbitro levanta el cartel luminoso: 4 minutos de añadido 
+Min. 90+3:(int) Balón al hueco para Elif Elmas... 
+          ...  El asistente levanta la bandera: Elif Elmas estaba en fuera de juego 
+
+*************  FINAL  ****************
+
+Detalles del partido
+-------------------------------------------------------------------------------------------
+Estadio              : [img]https://2img.net/i.imgur.com/43ndqkg.png[/img]
+Asistencia           : 63.183 espectadores
+-------------------------------------------------------------------------------------------
+Inter de Milán Información del partido
+-------------------------------------------------------------------------------------------
+Mejor jugador        : L. Pellegrini (Jugador del partido)
+Goleadores           : L. Pellegrini (65)
+Expulsado            : N/A
+Amonestado           : Elif Elmas (22), A. Khusanov (56), Endrick (75), R. Araujo (83)
+Lesionado            : N/A
+Penaltis fallados    : N/A
+Sale                 : O. Diallo (65), Skriniar (75)
+Entra                : C. Palmer (65), R. Araujo (75)
+-------------------------------------------------------------------------------------------
+Bayer Leverkusen Información del partido
+-------------------------------------------------------------------------------------------
+Mejor jugador        : K. Trapp
+Goleadores           : N/A
+Expulsado            : N/A
+Amonestado           : B. Henrichs (48), S. Haller (66), N. Rovella (72)
+Lesionado            : N/A
+Penaltis fallados    : N/A
+Sale                 : R. Hojlund (57), M. Hummels (61), J. Brandt (62)
+Entra                : E. Buendia (57), A. Buongiorno (61), N. Rovella (62)
+-------------------------------------------------------------------------------------------
+
+Estadísticas del partido
+-------------------------------------------------------------------------------------------
+                    Inter de Milán        |    Bayer Leverkusen
+Jugadas de ataque    :          18        |        7
+Disparos desviados   :          10        |        2
+Disparos a puerta    :           5        |        2
+Posesión             :          67        |       33
+Córners              :           5        |        1
+Rojas                :           0        |        0
+Amarillas            :           4        |        3
+Cambios              :           2        |        3
+Faltas               :          15        |       13
+Fueras de juego      :           3        |        1
+Entradas             :           4        |        6
+Pases clave          :          12        |        6
+-------------------------------------------------------------------------------------------
+Resultado final      : Inter de Milán 1 - 0 Bayer Leverkusen
+-------------------------------------------------------------------------------------------
+
+
+Estadísticas de jugadores - Inter de Milán
+Nombre        Pos  St  Tk  Ps  Sh  Ag | Min Sav Ktk Kps Ass Sht Gls Yel Red KAb TAb PAb SAb
+-------------------------------------------------------------------------------------------
+A_Onana        GK  23   1   1   1  30 |  95   2   0   0   0   0   0   0   0  20   0   0   0
+F_Dimarco      DF   1  20  14   5  30 |  95   0   2   0   0   0   0   0   0   0  20   0   0
+Pierre_Kalulu  DF   1  20   4   1  30 |  95   0   1   0   0   0   0   0   0   0  10   0   0
+Skriniar       DF   1  21   4   1  30 |  76   0   0   0   0   0   0   0   0   0   0   0   0
+A_Khusanov     DF   1  21   6   4  30 |  95   0   0   1   0   0   0   1   0   0   5  -2  -5
+M_Caicedo      DM   1  15  22   6  30 |  95   0   0   1   1   2   0   0   0   0   0  38   0
+Elif_Elmas     MF   1   6  21   9  30 |  95   0   0   2   0   0   0   1   0   0  -5   1  -5
+L_Pellegrini   MF   1   7  20  14  30 |  95   0   0   3   0   2   1   0   0   0   0   9  27
+O_Diallo       MF   1   1  18   8  30 |  66   0   0   2   0   1   0   0   0   0   0   6   0
+N_Zaniolo      FW   1   1  13  21  30 |  95   0   1   1   0   5   0   0   0   0  10   3   1
+Endrick        FW   1   1   8  20  30 |  95   0   0   0   0   5   0   1   0   0  -5  -5  -3
+A_Meret        GK  20   1   1   1  30 |   0   0   0   0   0   0   0   0   0   0   0   0   0
+R_Araujo       DF   1  22   8   1  30 |  19   0   0   0   0   0   0   1   0   0  -5  -5  -5
+Y_Bissouma     DM   1  15  19   4  30 |   0   0   0   0   0   0   0   0   0   0   0   0   0
+C_Palmer       MF   1   1  22  16  30 |  29   0   0   2   0   0   0   0   0   0   0   6   0
+A_Isak         FW   1   1   8  22  30 |   0   0   0   0   0   0   0   0   0   0   0   0   0
+
+Estadísticas de jugadores - Bayer Leverkusen
+Nombre        Pos  St  Tk  Ps  Sh  Ag | Min Sav Ktk Kps Ass Sht Gls Yel Red KAb TAb PAb SAb
+-------------------------------------------------------------------------------------------
+K_Trapp        GK  26   1   1   1  30 |  95   4   0   0   0   0   0   0   0  15   0   0   0
+M_Hummels      DF   1  17   4   1  30 |  62   0   3   0   0   0   0   0   0   0  30   0   0
+B_Henrichs     DF   1  18  12   4  30 |  95   0   1   2   0   0   0   1   0   0   5   1  -5
+J_Tah          DF   1  19   8   6  30 |  95   0   0   0   0   0   0   0   0   0   0   0   0
+Niklas_Sule    DF   1  21   8   1  30 |  95   0   0   0   0   0   0   0   0   0   0   0   0
+J_Henderson    DM   1  11  19   6  30 |  95   0   0   1   0   1   0   0   0   0   0   3   1
+A_Adli         AM   1   4  19  11  30 |  95   0   1   2   0   0   0   0   0   0  10   6   0
+J_Brandt       AM   1  10  19  14  30 |  63   0   1   1   0   1   0   0   0   0  10   3   0
+Rayan          FW   1   1   8  19  30 |  95   0   0   0   0   1   0   0   0   0   0   0   1
+S_Haller       FW   1   1   8  19  30 |  95   0   0   0   0   1   0   1   0   0  -5  -5  -5
+R_Hojlund      FW   1   1   6  21  30 |  58   0   0   0   0   0   0   0   0   0   0   0   0
+A_Nubel        GK  19   1   1   1  30 |   0   0   0   0   0   0   0   0   0   0   0   0   0
+A_Buongiorno   DF   1  20   8   4  30 |  33   0   0   0   0   0   0   0   0   0   0   0   0
+P_Hincapie     DF   1  22   8   6  30 |   0   0   0   0   0   0   0   0   0   0   0   0   0
+N_Rovella      MF   1  12  20   1  30 |  32   0   0   0   0   0   0   1   0   0  -5  -5  -5
+E_Buendia      FW   1   1  10  18  30 |  37   0   0   0   0   0   0   0   0   0   0   0   0
+1797363880.100 Generado con esms_real v1.0

@@ -1,34 +1,34 @@
 # Narrador Dinámico · Partidos disponibles
 # Se SUSTITUYE entero en cada tanda (no se acumula). Una sección por competición:
 #   COMPETICION: nombre / FECHA: texto / partido;local;visitante;archivo / una línea por partido
-ACTUALIZADO: 2026-12-13 20:49 · 13 dic 2026 · 20:30
+ACTUALIZADO: 2026-12-15 20:51 · 15 dic 2026 · 20:30
 
-COMPETICION: Primera División · Jornada 6
-FECHA: Dom 13 Dic
+COMPETICION: UEFA Champions League · Jornada 6
+FECHA: Mar 15 Dic
 partido;local;visitante;archivo
-mil-ars;Milan;Arsenal;mil-ars.txt
-bay-mci;Bayern de Múnich;Manchester City;bay-mci.txt
-liv-psg;Liverpool;PSG;liv-psg.txt
-ble-tot;Bayer Leverkusen;Tottenham Hotspur;ble-tot.txt
-sev-fcb;Sevilla;Barcelona;sev-fcb.txt
-int-rma;Inter de Milán;Real Madrid;int-rma.txt
+atm-che;Atlético de Madrid;Chelsea;atm-che.txt
+bay-fcb;Bayern de Múnich;Barcelona;bay-fcb.txt
+int-ble;Inter de Milán;Bayer Leverkusen;int-ble.txt
+juv-rma;Juventus;Real Madrid;juv-rma.txt
+liv-man;Liverpool;Manchester United;liv-man.txt
+psg-tot;PSG;Tottenham Hotspur;psg-tot.txt
 
-COMPETICION: Segunda División · Jornada 6
-FECHA: Dom 13 Dic
+COMPETICION: UEFA Europa League · Jornada 6
+FECHA: Mar 15 Dic
 partido;local;visitante;archivo
-ata-asv;Atalanta;Aston Villa;ata-asv.txt
-juv-ajx;Juventus;Ajax;juv-ajx.txt
+ajx-new;Ajax;Newcastle United;ajx-new.txt
+ars-bdo;Arsenal;Borussia Dortmund;ars-bdo.txt
+mil-ata;Milan;Atalanta;mil-ata.txt
+nap-asv;Nápoles;Aston Villa;nap-asv.txt
+sev-mci;Sevilla;Manchester City;sev-mci.txt
 vil-rbl;Villarreal;RB Leipzig;vil-rbl.txt
-new-man;Newcastle United;Manchester United;new-man.txt
-che-atm;Chelsea;Atlético de Madrid;che-atm.txt
-bdo-nap;Borussia Dortmund;Nápoles;bdo-nap.txt
 
-COMPETICION: Superliga de las Américas · Apertura · Jornada 6
-FECHA: Dom 13 Dic
+COMPETICION: Copa Libertadores · Jornada 6
+FECHA: Mar 15 Dic
 partido;local;visitante;archivo
-nac-rac;Nacional;Racing Club;nac-rac.txt
-pal-boc;Palmeiras;Boca Juniors;pal-boc.txt
-riv-cor;River Plate;Corinthians;riv-cor.txt
-gxy-fla;Los Angeles Galaxy;Flamengo;gxy-fla.txt
-ame-pen;Club América;Peñarol;ame-pen.txt
-mia-uca;Inter Miami;Universidad Católica;mia-uca.txt
+ame-fla;Club América;Flamengo;ame-fla.txt
+mia-cor;Inter Miami;Corinthians;mia-cor.txt
+nac-gxy;Nacional;Los Angeles Galaxy;nac-gxy.txt
+pen-boc;Peñarol;Boca Juniors;pen-boc.txt
+rac-riv;Racing Club;River Plate;rac-riv.txt
+uca-pal;Universidad Católica;Palmeiras;uca-pal.txt
