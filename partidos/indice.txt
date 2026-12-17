@@ -1,34 +1,10 @@
 # Narrador Dinámico · Partidos disponibles
 # Se SUSTITUYE entero en cada tanda (no se acumula). Una sección por competición:
 #   COMPETICION: nombre / FECHA: texto / partido;local;visitante;archivo / una línea por partido
-ACTUALIZADO: 2026-12-15 20:51 · 15 dic 2026 · 20:30
+ACTUALIZADO: 2026-12-17 20:37 · 17 dic 2026 · 20:30
 
-COMPETICION: UEFA Champions League · Jornada 6
-FECHA: Mar 15 Dic
+COMPETICION: Copa TSM · Semifinales
+FECHA: Jue 17 Dic
 partido;local;visitante;archivo
-atm-che;Atlético de Madrid;Chelsea;atm-che.txt
-bay-fcb;Bayern de Múnich;Barcelona;bay-fcb.txt
-int-ble;Inter de Milán;Bayer Leverkusen;int-ble.txt
-juv-rma;Juventus;Real Madrid;juv-rma.txt
-liv-man;Liverpool;Manchester United;liv-man.txt
-psg-tot;PSG;Tottenham Hotspur;psg-tot.txt
-
-COMPETICION: UEFA Europa League · Jornada 6
-FECHA: Mar 15 Dic
-partido;local;visitante;archivo
-ajx-new;Ajax;Newcastle United;ajx-new.txt
-ars-bdo;Arsenal;Borussia Dortmund;ars-bdo.txt
-mil-ata;Milan;Atalanta;mil-ata.txt
-nap-asv;Nápoles;Aston Villa;nap-asv.txt
-sev-mci;Sevilla;Manchester City;sev-mci.txt
-vil-rbl;Villarreal;RB Leipzig;vil-rbl.txt
-
-COMPETICION: Copa Libertadores · Jornada 6
-FECHA: Mar 15 Dic
-partido;local;visitante;archivo
-ame-fla;Club América;Flamengo;ame-fla.txt
-mia-cor;Inter Miami;Corinthians;mia-cor.txt
-nac-gxy;Nacional;Los Angeles Galaxy;nac-gxy.txt
-pen-boc;Peñarol;Boca Juniors;pen-boc.txt
-rac-riv;Racing Club;River Plate;rac-riv.txt
-uca-pal;Universidad Católica;Palmeiras;uca-pal.txt
+vil-mci;Villarreal;Manchester City;vil-mci.txt
+rbl-liv;RB Leipzig;Liverpool;rbl-liv.txt
