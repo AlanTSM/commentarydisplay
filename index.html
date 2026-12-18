@@ -6310,8 +6310,22 @@
         // S54: anti-spoilers en partido precargado. La BD (h85) ya incluye este partido;
         // se resta lo ocurrido en él según su tabla «Estadísticas de jugadores».
         let __antiSpoilerCache = { text: null, map: null, goals: null };
+        function antiSpoilerActive() { return !!window.__preloadedMatch && !(typeof matchFinished !== 'undefined' && matchFinished); }
+        window.__antiSpoilerActive = antiSpoilerActive;
+        let __antiSpoilerWas = null;
+        setInterval(function () {
+            const now = antiSpoilerActive();
+            if (__antiSpoilerWas === null) { __antiSpoilerWas = now; return; }
+            if (now === __antiSpoilerWas) return;
+            __antiSpoilerWas = now;
+            try {
+                if (typeof window.__recomputeKeyPlayers === 'function') window.__recomputeKeyPlayers();
+                const pop = document.getElementById('player-popup');
+                if (pop && pop.style.display === 'block' && window.__popupPlayerRaw) showPlayerPopup(window.__popupPlayerRaw);
+            } catch (e) {}
+        }, 400);
         function antiSpoilerData() {
-            if (!window.__preloadedMatch || !originalNarrationText) return null;
+            if (!antiSpoilerActive() || !originalNarrationText) return null;
             if (__antiSpoilerCache.text === originalNarrationText) return __antiSpoilerCache;
             let map = null, goals = null;
             try {
@@ -6347,7 +6361,7 @@
             const overlay = document.getElementById('player-popup-overlay');
             const content = document.getElementById('player-popup-content');
 
-            player = adjustedPlayer(player);
+            window.__popupPlayerRaw = player; player = adjustedPlayer(player);
             const flagCode = player.Nat ? player.Nat.toLowerCase() : '';
             const flagUrl = flagsDB[flagCode] || '';
 
@@ -6417,7 +6431,7 @@
                 <div class="stats">
                     ${statsHTML}
                 </div>
-                <div class="update-date">Última actualización: ${lastUpdateDate || '—'}</div>${window.__preloadedMatch ? '<div style="font-size:11px;opacity:.65;text-align:center;margin-top:4px">Estadísticas sin spoilers: no incluyen este partido</div>' : ''}
+                <div class="update-date">Última actualización: ${lastUpdateDate || '—'}</div>${antiSpoilerActive() ? '<div style="font-size:11px;opacity:.65;text-align:center;margin-top:4px">Estadísticas sin spoilers: no incluyen este partido</div>' : ''}
             `;
 
             popup.style.display = 'block';
@@ -8423,7 +8437,7 @@
             const homeKeyPlayers = getKeyPlayers([...homeStartersData, ...homeSubsData]);
             const awayKeyPlayers = getKeyPlayers([...awayStartersData, ...awaySubsData]);
             window.homeKeyPlayers = homeKeyPlayers;
-            window.awayKeyPlayers = awayKeyPlayers;
+            window.awayKeyPlayers = awayKeyPlayers; window.__recomputeKeyPlayers = function () { window.homeKeyPlayers = getKeyPlayers([...homeStartersData, ...homeSubsData]); window.awayKeyPlayers = getKeyPlayers([...awayStartersData, ...awaySubsData]); const set = (k, v) => { const el = document.querySelector('[data-kp="' + k + '"]'); if (el) el.textContent = v; }; const nm = x => x ? formatPlayerName(x.Name) : 'N/A'; set('home-scorer', 'Máximo artillero: ' + nm(window.homeKeyPlayers.topScorer)); set('home-assister', 'Máximo asistente: ' + nm(window.homeKeyPlayers.topAssister)); set('home-star', 'La estrella: ' + nm(window.homeKeyPlayers.star)); set('away-scorer', 'Máximo artillero: ' + nm(window.awayKeyPlayers.topScorer)); set('away-assister', 'Máximo asistente: ' + nm(window.awayKeyPlayers.topAssister)); set('away-star', 'La estrella: ' + nm(window.awayKeyPlayers.star)); };
             
             renderLineups();
             
@@ -9286,9 +9300,9 @@
                                 <div class="key-players">
                                     <h4>Jugadores clave</h4>
                                     <ul>
-                                        <li>Máximo artillero: ${homeKeyPlayers.topScorer ? formatPlayerName(homeKeyPlayers.topScorer.Name) : 'N/A'}</li>
-                                        <li>Máximo asistente: ${homeKeyPlayers.topAssister ? formatPlayerName(homeKeyPlayers.topAssister.Name) : 'N/A'}</li>
-                                        <li>La estrella: ${homeKeyPlayers.star ? formatPlayerName(homeKeyPlayers.star.Name) : 'N/A'}</li>
+                                        <li data-kp="home-scorer">Máximo artillero: ${homeKeyPlayers.topScorer ? formatPlayerName(homeKeyPlayers.topScorer.Name) : 'N/A'}</li>
+                                        <li data-kp="home-assister">Máximo asistente: ${homeKeyPlayers.topAssister ? formatPlayerName(homeKeyPlayers.topAssister.Name) : 'N/A'}</li>
+                                        <li data-kp="home-star">La estrella: ${homeKeyPlayers.star ? formatPlayerName(homeKeyPlayers.star.Name) : 'N/A'}</li>
                                     </ul>
                                 </div>
                             </div>
@@ -9306,9 +9320,9 @@
                                 <div class="key-players">
                                     <h4>Jugadores clave</h4>
                                     <ul>
-                                        <li>Máximo artillero: ${awayKeyPlayers.topScorer ? formatPlayerName(awayKeyPlayers.topScorer.Name) : 'N/A'}</li>
-                                        <li>Máximo asistente: ${awayKeyPlayers.topAssister ? formatPlayerName(awayKeyPlayers.topAssister.Name) : 'N/A'}</li>
-                                        <li>La estrella: ${awayKeyPlayers.star ? formatPlayerName(awayKeyPlayers.star.Name) : 'N/A'}</li>
+                                        <li data-kp="away-scorer">Máximo artillero: ${awayKeyPlayers.topScorer ? formatPlayerName(awayKeyPlayers.topScorer.Name) : 'N/A'}</li>
+                                        <li data-kp="away-assister">Máximo asistente: ${awayKeyPlayers.topAssister ? formatPlayerName(awayKeyPlayers.topAssister.Name) : 'N/A'}</li>
+                                        <li data-kp="away-star">La estrella: ${awayKeyPlayers.star ? formatPlayerName(awayKeyPlayers.star.Name) : 'N/A'}</li>
                                     </ul>
                                 </div>
                             </div>
@@ -10260,66 +10274,6 @@
             } catch (e) {}
             return false;
         }
-
-        // S54: efectos extra sintetizados por código (sin archivos, sin copyright ni atribución).
-        function noiseBuf() {
-            if (buffers.__noise) return buffers.__noise;
-            const len = ctx.sampleRate * 2, b = ctx.createBuffer(1, len, ctx.sampleRate), d = b.getChannelData(0);
-            let lastV = 0;
-            for (let i = 0; i < len; i++) { const w = Math.random() * 2 - 1; lastV = (lastV + 0.04 * w) / 1.04; d[i] = lastV * 3.2; }
-            buffers.__noise = b; return b;
-        }
-        function synth(kind, build, dur) {
-            if (!st.on || silent()) { stats.blocked++; return false; }
-            const now = performance.now();
-            if (last[kind] && now - last[kind] < 2500) { stats.blocked++; return false; }
-            last[kind] = now;
-            if (!ensureCtx()) return false;
-            unlock();
-            try { build(ctx.currentTime + 0.02); stats.played.push(kind + ':synth'); return true; } catch (e) { return false; }
-        }
-        function crowdNoise(t, dur, vol, freq) {
-            const src = ctx.createBufferSource(); src.buffer = noiseBuf(); src.loop = true;
-            const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = freq || 700; f.Q.value = 0.55;
-            const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t);
-            g.gain.exponentialRampToValueAtTime(vol, t + dur * 0.3);
-            g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-            src.connect(f); f.connect(g); g.connect(sfxG); src.start(t); src.stop(t + dur + 0.05);
-        }
-        function claps(t, n, vol) {
-            for (let i = 0; i < n; i++) {
-                const tt = t + i * (0.13 + Math.random() * 0.08);
-                const src = ctx.createBufferSource(); src.buffer = noiseBuf();
-                src.playbackRate.value = 2.6 + Math.random();
-                const f = ctx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 1600;
-                const g = ctx.createGain(); g.gain.setValueAtTime(vol, tt);
-                g.gain.exponentialRampToValueAtTime(0.0001, tt + 0.07);
-                src.connect(f); f.connect(g); g.connect(sfxG); src.start(tt, Math.random()); src.stop(tt + 0.09);
-            }
-        }
-        const synthApi = {
-            swell() { return synth('swell', t => crowdNoise(t, 1.8, 0.20, 850)); },
-            applause() { return synth('applause', t => { crowdNoise(t, 1.6, 0.10, 1100); claps(t, 14, 0.16); }); },
-            boo() { return synth('boo', t => {
-                crowdNoise(t, 1.4, 0.13, 380);
-                [196, 185].forEach(fr => { const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.setValueAtTime(fr, t);
-                    o.frequency.linearRampToValueAtTime(fr * 0.92, t + 1.2);
-                    const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 520;
-                    const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t);
-                    g.gain.exponentialRampToValueAtTime(0.045, t + 0.25);
-                    g.gain.exponentialRampToValueAtTime(0.0001, t + 1.35);
-                    o.connect(f); f.connect(g); g.connect(sfxG); o.start(t); o.stop(t + 1.4); });
-            }); },
-            tension() { return synth('tension', t => {
-                [0, 0.32, 0.85, 1.17].forEach(off => { const o = ctx.createOscillator(); o.type = 'sine';
-                    o.frequency.setValueAtTime(58, t + off); o.frequency.exponentialRampToValueAtTime(42, t + off + 0.18);
-                    const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t + off);
-                    g.gain.exponentialRampToValueAtTime(0.22, t + off + 0.03);
-                    g.gain.exponentialRampToValueAtTime(0.0001, t + off + 0.22);
-                    o.connect(g); g.connect(sfxG); o.start(t + off); o.stop(t + off + 0.25); });
-                crowdNoise(t, 1.7, 0.07, 620);
-            }); }
-        };
         let lastOohText = '';
         const api = {
             get enabled() { return st.on; }, get held() { return held > 0; }, get ambiencePlaying() { return !!ambSrc || !!(ambEl && !ambEl.paused); },
@@ -10332,8 +10286,7 @@
             goal(isAway) { let v = 1; try { if (isAway) v = Math.max(0.15, awayGoalVolume); } catch (e) {} return play('goal', v); },
             card() { return play('card'); },
             ooh() { return play('ooh'); },
-            sub() { const r = play('sub', 0.85); setTimeout(() => synthApi.applause(), 900); return r; },
-            swell: synthApi.swell, applause: synthApi.applause, boo: synthApi.boo, tension: synthApi.tension,
+            sub() { return play('sub', 0.85); },
             post() {   // S51: golpe metálico y, ~280 ms después, el «¡Uyyyy!» de la grada
                 if (!play('post')) return false;
                 setTimeout(() => { if (st.on && !silent()) { last.ooh = 0; play('ooh'); } }, 280);
@@ -10342,18 +10295,6 @@
             classify: classifyChance,
             onNarration(text) {
                 if (!text || text === lastOohText || silent()) return;
-                // S54: reacciones extra según la frase narrada
-                try {
-                    const tt = String(text).toLowerCase();
-                    if (/entrada (?:dura|feísima|fea)|patada|agresión|se encara|protesta airadamente/.test(tt)) synthApi.boo();
-                    else if (/paradón|gran parada|espectacular parada|mano milagrosa|salva sobre la línea|despeja a córner|a córner/.test(tt)) { synthApi.swell(); setTimeout(() => synthApi.applause(), 700); }
-                    else if (/ocasión|remata|dispara|chuta|cabezazo|mano a mano|se planta/.test(tt) && !/gol\b/.test(tt)) synthApi.swell();
-                    const minEl = document.getElementById('minute');
-                    const minM = minEl && minEl.textContent.match(/(\d{2,3})/);
-                    const scEl = document.getElementById('score');
-                    const scM = scEl && scEl.textContent.match(/(\d+)\s*-\s*(\d+)/);
-                    if (minM && +minM[1] >= 85 && scM && Math.abs(+scM[1] - +scM[2]) <= 1) synthApi.tension();
-                } catch (e) {}
                 const kind = classifyChance(text);
                 if (!kind || playEndsInGoal(text)) return;
                 lastOohText = text;

@@ -417,7 +417,7 @@
         sceneStad.appendChild(lines);
 
         // vallas publicitarias con grosor alrededor
-        var AD = [['TSM TV', '#e11d48', '#ffffff'], ['LA REVISTA DE TSM', '#1e1b4b', '#facc15'], ['TSM TV', '#e11d48', '#ffffff'], ['LA REVISTA DE TSM', '#1e1b4b', '#facc15']];
+        var AD = [['TSM TV', '#2a1a5e', '#22d3ee'], ['LA REVISTA DE TSM', '#171233', '#a3e635'], ['TSM TV', '#2a1a5e', '#e879f9'], ['LA REVISTA DE TSM', '#171233', '#a3e635']];
         function boardSeg(sx1, sy1, sx2, sy2, up, fill, label, ink) {
             var a = P(sx1, sy1), b = P(sx2, sy2);
             var g = svgEl('g', { 'class': 'campo-ad-board' });
@@ -1131,19 +1131,28 @@
         var defs = svgEl('defs', {});
         defs.innerHTML =
             '<pattern id="campo-stripes" patternUnits="userSpaceOnUse" width="70" height="' + PITCH.h + '">' +
-            '<rect width="70" height="' + PITCH.h + '" fill="#1a7a3c"/>' +
-            '<rect width="35" height="' + PITCH.h + '" fill="#176f36"/>' +
+            '<rect width="70" height="' + PITCH.h + '" fill="#1e8a44"/>' +
+            '<rect width="35" height="' + PITCH.h + '" fill="#17753a"/>' +
             '</pattern>' +
             '<filter id="campo-shadow" x="-50%" y="-50%" width="200%" height="200%">' +
             '<feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.45"/>' +
             '</filter>' +
+            '<radialGradient id="campo-flood" cx="50%" cy="42%" r="75%">' +
+            '<stop offset="0%" stop-color="#ffffff" stop-opacity="0.16"/>' +
+            '<stop offset="55%" stop-color="#ffffff" stop-opacity="0.04"/>' +
+            '<stop offset="100%" stop-color="#050510" stop-opacity="0.34"/>' +
+            '</radialGradient>' +
+            '<linearGradient id="campo-gloss" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0%" stop-color="#ffffff" stop-opacity="0.35"/>' +
+            '<stop offset="45%" stop-color="#ffffff" stop-opacity="0"/>' +
+            '</linearGradient>' +
             '<clipPath id="campo-clip"><rect x="' + PITCH.x + '" y="' + PITCH.y + '" width="' + PITCH.w + '" height="' + PITCH.h + '"/></clipPath>';
         svg.appendChild(defs);
         sceneFlat = svgEl('g', { 'class': 'campo-scene-flat' });
         svg.appendChild(sceneFlat);
         sceneStad = null;
 
-        var bg = svgEl('rect', { x: 0, y: 0, width: vbW, height: vbH, fill: '#0b3b1c' });
+        var bg = svgEl('rect', { x: 0, y: 0, width: vbW, height: vbH, fill: '#171233' });
         sceneFlat.appendChild(bg);
         // S43: zona de banquillos (pista, fuera del terreno de juego), en la banda de abajo.
         var trackY = PITCH.y + PITCH.h + 22;
@@ -1217,6 +1226,7 @@
         ends.labels = [lblL, lblR];
         sceneFlat.appendChild(labels);
 
+        sceneFlat.appendChild(svgEl('rect', { x: x, y: y, width: w, height: h, fill: 'url(#campo-flood)', 'pointer-events': 'none' }));
         // Fuera del campo (banda de abajo): banquillos, entrenadores y asistencias.
         offLayer = svgEl('g', { 'class': 'campo-off' });
         benchLayer = svgEl('g', { 'class': 'campo-benches' });
@@ -7087,6 +7097,7 @@
             'stroke-width': isGk ? 3.2 : 2.5,
             'class': 'campo-disk'
         }));
+        g.appendChild(svgEl('ellipse', { cx: -6, cy: -9, rx: 11, ry: 7, fill: 'url(#campo-gloss)', 'pointer-events': 'none', 'class': 'campo-disk-gloss' }));
         if (isGk) {
             g.appendChild(svgEl('circle', {
                 cx: 14, cy: -14, r: 8,
@@ -7129,6 +7140,8 @@
             'pointer-events': 'none',
             'class': 'campo-name'
         });
+        var pillW = Math.max(34, shortName(p.name, d.formatName).length * 6.4 + 12);
+        g.appendChild(svgEl('rect', { x: -pillW / 2, y: 21, width: pillW, height: 16, rx: 8, fill: 'rgba(16,10,38,0.72)', stroke: 'rgba(163,230,53,0.35)', 'stroke-width': 0.8, 'pointer-events': 'none', 'class': 'campo-name-pill' }));
         var fullN = shortName(p.name, d.formatName);
         var shortN = shortName(p.name, d.formatName, true);
         tName.setAttribute('data-full', fullN);
