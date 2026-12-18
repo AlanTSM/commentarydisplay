@@ -1135,17 +1135,13 @@
             '<rect width="35" height="' + PITCH.h + '" fill="#17753a"/>' +
             '</pattern>' +
             '<filter id="campo-shadow" x="-50%" y="-50%" width="200%" height="200%">' +
-            '<feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.45"/>' +
+            '<feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.22"/>' +
             '</filter>' +
             '<radialGradient id="campo-flood" cx="50%" cy="42%" r="75%">' +
             '<stop offset="0%" stop-color="#ffffff" stop-opacity="0.16"/>' +
             '<stop offset="55%" stop-color="#ffffff" stop-opacity="0.04"/>' +
             '<stop offset="100%" stop-color="#050510" stop-opacity="0.34"/>' +
             '</radialGradient>' +
-            '<linearGradient id="campo-gloss" x1="0" y1="0" x2="0" y2="1">' +
-            '<stop offset="0%" stop-color="#ffffff" stop-opacity="0.35"/>' +
-            '<stop offset="45%" stop-color="#ffffff" stop-opacity="0"/>' +
-            '</linearGradient>' +
             '<clipPath id="campo-clip"><rect x="' + PITCH.x + '" y="' + PITCH.y + '" width="' + PITCH.w + '" height="' + PITCH.h + '"/></clipPath>';
         svg.appendChild(defs);
         sceneFlat = svgEl('g', { 'class': 'campo-scene-flat' });
@@ -3118,7 +3114,7 @@
         var short = shortName(name) || 'Árbitro';
         var g = svgEl('g', { 'class': 'campo-ref', 'data-name': name, filter: 'url(#campo-shadow)' });
         var figR = svgEl('g', { 'class': 'campo-fig', 'pointer-events': 'none' });
-        figR.appendChild(svgEl('ellipse', { 'class': 'campo-fig-shadow', cx: 2.5, cy: 5, rx: 10, ry: 4.2, fill: '#000', opacity: '0.38' }));
+        figR.appendChild(svgEl('ellipse', { 'class': 'campo-fig-shadow', cx: 1.5, cy: 4, rx: 8.5, ry: 3.2, fill: '#000', opacity: '0.16' }));
         figR.appendChild(svgEl('rect', { x: -4.8, y: -7, width: 4, height: 9, rx: 1.3, fill: '#111' }));
         figR.appendChild(svgEl('rect', { x: 1, y: -7, width: 4, height: 9, rx: 1.3, fill: '#111' }));
         figR.appendChild(svgEl('path', { 'class': 'campo-fig-body', d: 'M-7.6,-6 L-8.5,-19 Q-8.5,-23.5 0,-23.5 Q8.5,-23.5 8.5,-19 L7.6,-6 Z', fill: '#111111', stroke: '#f3f3f3', 'stroke-width': 1.1 }));
@@ -7078,7 +7074,7 @@
         });
         if (isGk) g.classList.add('campo-gk');
         var fig = svgEl('g', { 'class': 'campo-fig', 'pointer-events': 'none' });
-        fig.appendChild(svgEl('ellipse', { 'class': 'campo-fig-shadow', cx: 2.5, cy: 5, rx: 11, ry: 4.6, fill: '#000', opacity: '0.38' }));
+        fig.appendChild(svgEl('ellipse', { 'class': 'campo-fig-shadow', cx: 1.5, cy: 4, rx: 9, ry: 3.4, fill: '#000', opacity: '0.16' }));
         fig.appendChild(svgEl('rect', { x: -5.2, y: -7, width: 4.2, height: 9, rx: 1.3, fill: '#1c1c1c' }));
         fig.appendChild(svgEl('rect', { x: 1.2, y: -7, width: 4.2, height: 9, rx: 1.3, fill: '#1c1c1c' }));
         fig.appendChild(svgEl('path', { 'class': 'campo-fig-body', d: 'M-8.2,-6 L-9.2,-20 Q-9.2,-24.5 0,-24.5 Q9.2,-24.5 9.2,-20 L8.2,-6 Z', fill: primary, stroke: secondary, 'stroke-width': 1.15 }));
@@ -7097,7 +7093,6 @@
             'stroke-width': isGk ? 3.2 : 2.5,
             'class': 'campo-disk'
         }));
-        g.appendChild(svgEl('ellipse', { cx: -6, cy: -9, rx: 11, ry: 7, fill: 'url(#campo-gloss)', 'pointer-events': 'none', 'class': 'campo-disk-gloss' }));
         if (isGk) {
             g.appendChild(svgEl('circle', {
                 cx: 14, cy: -14, r: 8,
