@@ -634,7 +634,15 @@
             align-items: center;
             justify-content: center;
             gap: 10px;
+            cursor: pointer;
+            user-select: none;
         }
+        #instruction .vo-arrow { display: inline-block; font-size: 11px; transition: transform 0.2s ease; }
+        #instruction.open .vo-arrow { transform: rotate(90deg); }
+        #inputSection.vo-collapsed #inputContainer, #inputSection.vo-collapsed #stepsExplanation { display: none; }
+        #inputContainer { position: relative; }
+        #inputContainer #pasteIcon { position: absolute; top: -2px; right: 14px; z-index: 2; line-height: 1; }
+        #inputContainer textarea { padding-right: 44px; }
         #inputContainer {
             margin-bottom: 10px;
         }
@@ -874,7 +882,9 @@
         body.match-started .alternate-colors-container { display: none !important; }
         /* S45: Partidos disponibles (BD en partidos/indice.txt del mismo repo) */
         #partidosDisponibles { margin: 0 0 18px; padding: 14px 16px; border-radius: 12px; background: rgba(30,30,48,0.85); border: 1px solid rgba(139,92,246,0.35); }
-        #partidosDisponibles h3 { margin: 0 0 10px; font-size: 15px; letter-spacing: 1px; text-transform: uppercase; color: #c4b5fd; text-align: center; }
+        #partidosDisponibles h3 { margin: 0 0 3px; font-size: 15px; letter-spacing: 1px; text-transform: uppercase; color: #c4b5fd; text-align: center; }
+        #partidosDisponibles .pd-hint { display: flex; align-items: center; justify-content: center; gap: 5px; margin: 0 0 10px; font-size: 12px; color: #b8b8d1; text-align: center; }
+        #partidosDisponibles .pd-hint svg { width: 14px; height: 14px; flex: none; color: #c4b5fd; }
         #partidosDisponibles .pd-comp { margin: 8px 0 4px; font-size: 12px; font-weight: 700; color: #b8b8d1; }
         #partidosDisponibles .pd-comp small { font-weight: 400; opacity: .75; margin-left: 6px; }
         #partidosDisponibles .pd-list { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -3161,14 +3171,15 @@
             <div id="inputToggle" onclick="toggleInput()">▲</div>
         </div>
 
-        <div id="inputSection">
+        <div id="inputSection" class="vo-collapsed">
             <div id="partidosDisponibles" hidden></div>
             <div id="preparingMatch" role="status" aria-live="polite"><div class="prep-card"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="#fff" stroke="#222" stroke-width="1.5"/><polygon points="16,10 21.7,14.1 19.5,20.8 12.5,20.8 10.3,14.1" fill="#222"/><path d="M16 10V3.2M21.7 14.1l6.2-2.1M19.5 20.8l3.9 5.3M12.5 20.8l-3.9 5.3M10.3 14.1L4.1 12" stroke="#222" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg><span>Preparando partido<span class="prep-dots"><span>.</span><span>.</span><span>.</span></span></span></div></div>
-            <div id="instruction">
-                <span>Pega aquí tu partido</span>
-                <span id="pasteIcon" onclick="pasteFromClipboard()" title="Pegar del portapapeles" style="cursor: pointer; font-size: 18px;">📋</span>
+            <div id="instruction" role="button" tabindex="0" aria-expanded="false" onclick="toggleVerOtroPartido()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleVerOtroPartido();}">
+                <span>Ver otro partido</span>
+                <span class="vo-arrow" aria-hidden="true">▸</span>
             </div>
             <div id="inputContainer">
+                <span id="pasteIcon" onclick="pasteFromClipboard()" title="Pegar del portapapeles" style="cursor: pointer; font-size: 18px;">📋</span>
                 <textarea id="input" placeholder="Ejemplo: UEFA Champions League, Real Madrid vs. Bayern de Múnich (Sun Oct 26)..."></textarea>
             </div>
             <div id="stepsExplanation">
@@ -4731,37 +4742,25 @@
                 };
             });
 
-            const maxHomeRating = Math.max(...homeRatings.map(r => r.rating));
-            const maxAwayRating = Math.max(...awayRatings.map(r => r.rating));
+            // Mejor jugador de cada equipo (el que indica el informe): como mínimo, la nota más alta de su propio equipo
+            const raiseBest = (ratings, bestName) => {
+                if (!bestName || !ratings.length) return;
+                const best = ratings.find(r => statNameMatches(r.player.Name, bestName));
+                if (!best) return;
+                const maxTeam = Math.max(...ratings.filter(r => r !== best).map(r => r.rating));
+                if (best.rating < maxTeam) best.rating = maxTeam;
+            };
+            if (matchHighlights && matchHighlights.home) raiseBest(homeRatings, matchHighlights.home.bestPlayer);
+            if (matchHighlights && matchHighlights.away) raiseBest(awayRatings, matchHighlights.away.bestPlayer);
 
-            homeRatings.forEach(ratingInfo => {
-                const isPlayerOfTheMatch = isPlayerOfTheMatchHome && statNameMatches(ratingInfo.player.Name, playerOfTheMatch);
-                if (isPlayerOfTheMatch && ratingInfo.rating < maxHomeRating) {
-                    ratingInfo.rating = maxHomeRating;
-                }
-            });
-
-            awayRatings.forEach(ratingInfo => {
-                const isPlayerOfTheMatch = isPlayerOfTheMatchAway && statNameMatches(ratingInfo.player.Name, playerOfTheMatch);
-                if (isPlayerOfTheMatch && ratingInfo.rating < maxAwayRating) {
-                    ratingInfo.rating = maxAwayRating;
-                }
-            });
-
-            const bestHomePlayer = homeRatings
-                .filter(r => !isPlayerOfTheMatchHome || !statNameMatches(r.player.Name, playerOfTheMatch))
-                .reduce((best, current) => (!best || current.rating > best.rating) ? current : best, null);
-            
-            const bestAwayPlayer = awayRatings
-                .filter(r => !isPlayerOfTheMatchAway || !statNameMatches(r.player.Name, playerOfTheMatch))
-                .reduce((best, current) => (!best || current.rating > best.rating) ? current : best, null);
-
-            if (bestHomePlayer && bestHomePlayer.rating < maxHomeRating) {
-                bestHomePlayer.rating = maxHomeRating;
-            }
-            
-            if (bestAwayPlayer && bestAwayPlayer.rating < maxAwayRating) {
-                bestAwayPlayer.rating = maxAwayRating;
+            // Jugador del partido (MVP): como mínimo, la nota más alta de cualquier jugador de ambos equipos
+            if (playerOfTheMatch) {
+                const maxAllRating = Math.max(...homeRatings.map(r => r.rating), ...awayRatings.map(r => r.rating));
+                (isPlayerOfTheMatchHome ? homeRatings : isPlayerOfTheMatchAway ? awayRatings : []).forEach(ratingInfo => {
+                    if (statNameMatches(ratingInfo.player.Name, playerOfTheMatch) && ratingInfo.rating < maxAllRating) {
+                        ratingInfo.rating = maxAllRating;
+                    }
+                });
             }
 
             homeList.innerHTML = '';
@@ -7834,18 +7833,18 @@
         }
         async function initPartidosDisponibles() {
             const box = document.getElementById('partidosDisponibles');
-            if (!box || !window.fetch) return;
+            if (!box || !window.fetch) { setVerOtroPartido(true); return; }
             if (new URLSearchParams(location.search).get('partido')) setPreparingMatch(true);   // S53: desde el iframe del foro, ya se ve «Preparando partido…» mientras llega el índice
             let groups = [];
             try {
                 const r = await fetch('partidos/indice.txt?v=' + Date.now(), { cache: 'no-store' });
-                if (!r.ok) { setPreparingMatch(false); return; }
+                if (!r.ok) { setPreparingMatch(false); setVerOtroPartido(true); return; }
                 groups = parsePartidosIndex(await r.text());
-            } catch (e) { setPreparingMatch(false); return; }
-            if (!groups.length) { setPreparingMatch(false); return; }
+            } catch (e) { setPreparingMatch(false); setVerOtroPartido(true); return; }
+            if (!groups.length) { setPreparingMatch(false); setVerOtroPartido(true); return; }
             if (window.NarrLive) NarrLive.setGroups(groups);   // S47
             const esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-            box.innerHTML = '<h3>Partidos disponibles</h3>' + groups.map((g, gi) =>
+            box.innerHTML = '<h3>Partidos disponibles</h3><p class="pd-hint"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 2.5v15.2l3.9-3.6 2.5 5.6 2.6-1.2-2.5-5.5H17z" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/><path d="M18.5 4.5a5 5 0 0 1 0 6M20.8 2.6a8 8 0 0 1 0 9.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Haz click en el partido que deseas ver</span></p>' + groups.map((g, gi) =>
                 (g.comp ? `<div class="pd-comp">${esc(g.comp)}${g.fecha ? `<small>${esc(g.fecha)}</small>` : ''}</div>` : '') +
                 `<div class="pd-list">${g.items.map((it, k) => `<button type="button" data-g="${gi}" data-k="${k}">${esc(it.home)} - ${esc(it.away)}</button>`).join('')}</div>`).join('');
             box.querySelectorAll('button').forEach(b => b.addEventListener('click', () => loadPartidoDisponible(groups[+b.dataset.g].items[+b.dataset.k], b)));
@@ -7853,6 +7852,16 @@
             // ?partido=slug (p. ej. desde el iframe del foro)
             const want = new URLSearchParams(location.search).get('partido');
             if (want) { for (const g of groups) { const it = g.items.find(x => x.slug.toLowerCase() === want.toLowerCase()); if (it) { loadPartidoDisponible(it, null); break; } } }
+        }
+        // «Ver otro partido»: el bloque para pegar un partido (recuadro, icono de pegar y pasos) va plegado por defecto
+        function setVerOtroPartido(open) {
+            const sec = document.getElementById('inputSection'), ins = document.getElementById('instruction');
+            if (sec) sec.classList.toggle('vo-collapsed', !open);
+            if (ins) { ins.classList.toggle('open', !!open); ins.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+        }
+        function toggleVerOtroPartido() {
+            const sec = document.getElementById('inputSection');
+            setVerOtroPartido(!!(sec && sec.classList.contains('vo-collapsed')));
         }
         window.addEventListener('DOMContentLoaded', function() { initPartidosDisponibles(); });
         window.addEventListener('DOMContentLoaded', function() {
