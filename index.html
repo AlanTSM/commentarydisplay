@@ -5573,7 +5573,7 @@
             updatePossessionBar();
         }
 
-        async function validateAndParse() {
+        async function validateAndParse(fromPreload) { window.__preloadedMatch = !!fromPreload;
             const inputText = normalizeReportText(textarea.value).trim();
             if (!inputText) return;
             
@@ -6306,11 +6306,48 @@
             return playersDBIndex.get(nameKey(name)) || null;
         }
         
+        
+        // S54: anti-spoilers en partido precargado. La BD (h85) ya incluye este partido;
+        // se resta lo ocurrido en él según su tabla «Estadísticas de jugadores».
+        let __antiSpoilerCache = { text: null, map: null, goals: null };
+        function antiSpoilerData() {
+            if (!window.__preloadedMatch || !originalNarrationText) return null;
+            if (__antiSpoilerCache.text === originalNarrationText) return __antiSpoilerCache;
+            let map = null, goals = null;
+            try {
+                const ps = extractPlayerStats();
+                if (ps) {
+                    map = new Map();
+                    const add = (sec, opp) => sec.players.forEach(pl => map.set(nameKey(pl.Name), { pl, oppGoals: opp }));
+                    const hg = ps.home.players.reduce((a, x) => a + (x.Gls || 0), 0);
+                    const ag = ps.away.players.reduce((a, x) => a + (x.Gls || 0), 0);
+                    add(ps.home, ag); add(ps.away, hg); goals = { hg, ag };
+                }
+            } catch (e) {}
+            __antiSpoilerCache = { text: originalNarrationText, map, goals };
+            return __antiSpoilerCache;
+        }
+        function adjustedPlayer(player) {
+            const data = antiSpoilerData();
+            if (!data || !data.map || !player) return player;
+            const hit = data.map.get(nameKey(player.Name));
+            if (!hit) return player;
+            const m = hit.pl, out = Object.assign({}, player);
+            const sub = (field, val, clamp) => { const v = (parseInt(out[field]) || 0) - (val || 0); out[field] = clamp ? Math.max(0, v) : v; };
+            ['Min','Sav','Ktk','Kps','Ass','Sht','Gls'].forEach(f => sub(f, m[f], true));
+            ['KAb','TAb','PAb','SAb'].forEach(f => sub(f, m[f], false));
+            if (m.Min > 0) sub('Gam', 1, true);
+            const subs = [].concat(typeof currentHomeSubs !== 'undefined' ? currentHomeSubs : [], typeof currentAwaySubs !== 'undefined' ? currentAwaySubs : []);
+            if (m.Min > 0 && subs.some(x => nameKey(x.name) === nameKey(player.Name))) sub('Sub', 1, true);
+            if (m.Pos === 'GK' && m.Min >= 80) sub('Con', hit.oppGoals, true);
+            return out;
+        }
         function showPlayerPopup(player) {
             const popup = document.getElementById('player-popup');
             const overlay = document.getElementById('player-popup-overlay');
             const content = document.getElementById('player-popup-content');
 
+            player = adjustedPlayer(player);
             const flagCode = player.Nat ? player.Nat.toLowerCase() : '';
             const flagUrl = flagsDB[flagCode] || '';
 
@@ -6380,7 +6417,7 @@
                 <div class="stats">
                     ${statsHTML}
                 </div>
-                <div class="update-date">Última actualización: ${lastUpdateDate || '—'}</div>
+                <div class="update-date">Última actualización: ${lastUpdateDate || '—'}</div>${window.__preloadedMatch ? '<div style="font-size:11px;opacity:.65;text-align:center;margin-top:4px">Estadísticas sin spoilers: no incluyen este partido</div>' : ''}
             `;
 
             popup.style.display = 'block';
@@ -7826,7 +7863,7 @@
                 if (!r.ok) throw new Error('HTTP ' + r.status);
                 textarea.value = await r.text();
                 if (window.NarrLive) NarrLive.setPreloaded(it, textarea.value);   // S47: «Otros marcadores»
-                validateAndParse();
+                validateAndParse(true);
             } catch (e) {
                 alert('No se pudo cargar el partido. Puedes pegarlo a mano.');
             } finally { setPreparingMatch(false); if (btn) btn.disabled = false; }
@@ -8357,7 +8394,7 @@
             window.awaySubsData = awaySubsData;
             
             function getKeyPlayers(lineupData) {
-                const players = lineupData.map(d => d.player).filter(p => p);
+                const players = lineupData.map(d => d.player).filter(p => p).map(p => (typeof adjustedPlayer === 'function' ? adjustedPlayer(p) : p));
                 if (players.length === 0) return { topScorer: null, topAssister: null, star: null };
 
                 const topScorer = players.reduce((max, p) => parseInt(p.Gls) > parseInt(max.Gls) ? p : max, players[0]);
@@ -9217,13 +9254,12 @@
                         const hasSubInIcon = subbedInPlayers.has(p.name);
                         const hasSubOutIcon = subbedOutPlayers.has(p.name);
                         let leftIcons = '';
-                        let rightIcons = '';
-                        if (isCaptain) rightIcons += getCaptainIcon();
-                        rightIcons += lineupInlineIcons(p.name);   // S46
-                        if (isRedCarded) rightIcons += getRedCardIconHTML();
+                        if (isCaptain) leftIcons += getCaptainIcon();
+                        leftIcons += lineupInlineIcons(p.name);   // S46
+                        if (isRedCarded) leftIcons += getRedCardIconHTML();
                         if (hasSubOutIcon) leftIcons += getSubOutIcon(p.name) + ' ';
-                        if (hasSubInIcon) rightIcons += getSubInIcon(p.name);
-                        li.innerHTML = `${leftIcons}${formatPlayerName(p.name)} ${flagHtml}<span class="pos-circle sub">SUB</span>${rightIcons}`;
+                        if (hasSubInIcon) leftIcons += getSubInIcon(p.name);
+                        li.innerHTML = `${leftIcons}${formatPlayerName(p.name)} ${flagHtml}<span class="pos-circle sub">SUB</span>`;
                         if (playerData) {
                             li.onclick = function(e) { e.stopPropagation(); showPlayerPopup(playerData); };
                         } else {
@@ -10224,6 +10260,66 @@
             } catch (e) {}
             return false;
         }
+
+        // S54: efectos extra sintetizados por código (sin archivos, sin copyright ni atribución).
+        function noiseBuf() {
+            if (buffers.__noise) return buffers.__noise;
+            const len = ctx.sampleRate * 2, b = ctx.createBuffer(1, len, ctx.sampleRate), d = b.getChannelData(0);
+            let lastV = 0;
+            for (let i = 0; i < len; i++) { const w = Math.random() * 2 - 1; lastV = (lastV + 0.04 * w) / 1.04; d[i] = lastV * 3.2; }
+            buffers.__noise = b; return b;
+        }
+        function synth(kind, build, dur) {
+            if (!st.on || silent()) { stats.blocked++; return false; }
+            const now = performance.now();
+            if (last[kind] && now - last[kind] < 2500) { stats.blocked++; return false; }
+            last[kind] = now;
+            if (!ensureCtx()) return false;
+            unlock();
+            try { build(ctx.currentTime + 0.02); stats.played.push(kind + ':synth'); return true; } catch (e) { return false; }
+        }
+        function crowdNoise(t, dur, vol, freq) {
+            const src = ctx.createBufferSource(); src.buffer = noiseBuf(); src.loop = true;
+            const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = freq || 700; f.Q.value = 0.55;
+            const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t);
+            g.gain.exponentialRampToValueAtTime(vol, t + dur * 0.3);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+            src.connect(f); f.connect(g); g.connect(sfxG); src.start(t); src.stop(t + dur + 0.05);
+        }
+        function claps(t, n, vol) {
+            for (let i = 0; i < n; i++) {
+                const tt = t + i * (0.13 + Math.random() * 0.08);
+                const src = ctx.createBufferSource(); src.buffer = noiseBuf();
+                src.playbackRate.value = 2.6 + Math.random();
+                const f = ctx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 1600;
+                const g = ctx.createGain(); g.gain.setValueAtTime(vol, tt);
+                g.gain.exponentialRampToValueAtTime(0.0001, tt + 0.07);
+                src.connect(f); f.connect(g); g.connect(sfxG); src.start(tt, Math.random()); src.stop(tt + 0.09);
+            }
+        }
+        const synthApi = {
+            swell() { return synth('swell', t => crowdNoise(t, 1.8, 0.20, 850)); },
+            applause() { return synth('applause', t => { crowdNoise(t, 1.6, 0.10, 1100); claps(t, 14, 0.16); }); },
+            boo() { return synth('boo', t => {
+                crowdNoise(t, 1.4, 0.13, 380);
+                [196, 185].forEach(fr => { const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.setValueAtTime(fr, t);
+                    o.frequency.linearRampToValueAtTime(fr * 0.92, t + 1.2);
+                    const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 520;
+                    const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t);
+                    g.gain.exponentialRampToValueAtTime(0.045, t + 0.25);
+                    g.gain.exponentialRampToValueAtTime(0.0001, t + 1.35);
+                    o.connect(f); f.connect(g); g.connect(sfxG); o.start(t); o.stop(t + 1.4); });
+            }); },
+            tension() { return synth('tension', t => {
+                [0, 0.32, 0.85, 1.17].forEach(off => { const o = ctx.createOscillator(); o.type = 'sine';
+                    o.frequency.setValueAtTime(58, t + off); o.frequency.exponentialRampToValueAtTime(42, t + off + 0.18);
+                    const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t + off);
+                    g.gain.exponentialRampToValueAtTime(0.22, t + off + 0.03);
+                    g.gain.exponentialRampToValueAtTime(0.0001, t + off + 0.22);
+                    o.connect(g); g.connect(sfxG); o.start(t + off); o.stop(t + off + 0.25); });
+                crowdNoise(t, 1.7, 0.07, 620);
+            }); }
+        };
         let lastOohText = '';
         const api = {
             get enabled() { return st.on; }, get held() { return held > 0; }, get ambiencePlaying() { return !!ambSrc || !!(ambEl && !ambEl.paused); },
@@ -10236,7 +10332,8 @@
             goal(isAway) { let v = 1; try { if (isAway) v = Math.max(0.15, awayGoalVolume); } catch (e) {} return play('goal', v); },
             card() { return play('card'); },
             ooh() { return play('ooh'); },
-            sub() { return play('sub', 0.85); },
+            sub() { const r = play('sub', 0.85); setTimeout(() => synthApi.applause(), 900); return r; },
+            swell: synthApi.swell, applause: synthApi.applause, boo: synthApi.boo, tension: synthApi.tension,
             post() {   // S51: golpe metálico y, ~280 ms después, el «¡Uyyyy!» de la grada
                 if (!play('post')) return false;
                 setTimeout(() => { if (st.on && !silent()) { last.ooh = 0; play('ooh'); } }, 280);
@@ -10245,6 +10342,18 @@
             classify: classifyChance,
             onNarration(text) {
                 if (!text || text === lastOohText || silent()) return;
+                // S54: reacciones extra según la frase narrada
+                try {
+                    const tt = String(text).toLowerCase();
+                    if (/entrada (?:dura|feísima|fea)|patada|agresión|se encara|protesta airadamente/.test(tt)) synthApi.boo();
+                    else if (/paradón|gran parada|espectacular parada|mano milagrosa|salva sobre la línea|despeja a córner|a córner/.test(tt)) { synthApi.swell(); setTimeout(() => synthApi.applause(), 700); }
+                    else if (/ocasión|remata|dispara|chuta|cabezazo|mano a mano|se planta/.test(tt) && !/gol\b/.test(tt)) synthApi.swell();
+                    const minEl = document.getElementById('minute');
+                    const minM = minEl && minEl.textContent.match(/(\d{2,3})/);
+                    const scEl = document.getElementById('score');
+                    const scM = scEl && scEl.textContent.match(/(\d+)\s*-\s*(\d+)/);
+                    if (minM && +minM[1] >= 85 && scM && Math.abs(+scM[1] - +scM[2]) <= 1) synthApi.tension();
+                } catch (e) {}
                 const kind = classifyChance(text);
                 if (!kind || playEndsInGoal(text)) return;
                 lastOohText = text;
