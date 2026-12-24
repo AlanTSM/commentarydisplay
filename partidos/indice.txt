@@ -1,34 +1,9 @@
 # Narrador Dinámico · Partidos disponibles
 # Se SUSTITUYE entero en cada tanda (no se acumula). Una sección por competición:
 #   COMPETICION: nombre / FECHA: texto / partido;local;visitante;archivo / una línea por partido
-ACTUALIZADO: 2026-12-20 20:38 · 20 dic 2026 20:30 · Ligas J7
+ACTUALIZADO: 2026-12-24 20:43 · 24 dic 2026 · 20:30
 
-COMPETICION: Primera División T38 · Jornada 7
-FECHA: Dom 20 Dic
+COMPETICION: Copa TSM T38 · Final
+FECHA: Jue 24 Dic
 partido;local;visitante;archivo
-ars-sev;Arsenal;Sevilla;ars-sev.txt
-fcb-tot;Barcelona;Tottenham Hotspur;fcb-tot.txt
-liv-int;Liverpool;Inter de Milán;liv-int.txt
-mci-mil;Manchester City;Milan;mci-mil.txt
-psg-bay;PSG;Bayern de Múnich;psg-bay.txt
-rma-ble;Real Madrid;Bayer Leverkusen;rma-ble.txt
-
-COMPETICION: Segunda División T38 · Jornada 7
-FECHA: Dom 20 Dic
-partido;local;visitante;archivo
-ajx-nap;Ajax;Nápoles;ajx-nap.txt
-asv-juv;Aston Villa;Juventus;asv-juv.txt
-atm-new;Atlético de Madrid;Newcastle United;atm-new.txt
-man-ata;Manchester United;Atalanta;man-ata.txt
-rbl-che;RB Leipzig;Chelsea;rbl-che.txt
-vil-bdo;Villarreal;Borussia Dortmund;vil-bdo.txt
-
-COMPETICION: Superliga de las Américas Apertura T38 · Jornada 7
-FECHA: Dom 20 Dic
-partido;local;visitante;archivo
-boc-mia;Boca Juniors;Inter Miami;boc-mia.txt
-cor-nac;Corinthians;Nacional;cor-nac.txt
-pen-gxy;Peñarol;Los Angeles Galaxy;pen-gxy.txt
-rac-fla;Racing Club;Flamengo;rac-fla.txt
-riv-ame;River Plate;Club América;riv-ame.txt
-uca-pal;Universidad Católica;Palmeiras;uca-pal.txt
+mci-liv;Manchester City;Liverpool;mci-liv.txt
